@@ -1,0 +1,55 @@
+# xcodegen generate   (FoldDeck.xcodeproj is generated, not tracked)
+name: FoldDeck
+options:
+  bundleIdPrefix: com.rishipat
+  deploymentTarget:
+    iOS: "27.1"
+configs: { Debug: debug, Release: release }
+configFiles:
+  Debug: Config/Signing.xcconfig
+  Release: Config/Signing.xcconfig
+targets:
+  FoldDeck:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+      - path: Resources
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rishipat.folddeck
+        PRODUCT_NAME: FoldDeck
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Fold Deck
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        LSApplicationCategoryType: public.app-category.racing-games
+        GCSupportsControllerUserInteraction: true
+        GCSupportsGameMode: true
+        GCSupportedGameControllers: [{ ProfileName: ExtendedGamepad }]
+        UIStatusBarHidden: true
+        UILaunchScreen: {}
+        # The one site the app is for: WebKit then lets its service worker (its own offline cache) run here
+        WKAppBoundDomains: [librecorsa.org]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Default
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).SceneDelegate
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
