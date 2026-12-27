@@ -1,0 +1,2 @@
+// A gitignored Local.xcconfig beside this file sets DEVELOPMENT_TEAM
+#include? "Local.xcconfig"
